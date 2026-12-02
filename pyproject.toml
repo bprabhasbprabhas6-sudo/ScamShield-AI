@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scamshield-ai"
+version = "1.0.0"
+description = "Explainable AI-assisted digital fraud detection and cybersecurity awareness platform"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+readme = "README.md"
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2,<4"]
+dev = ["pytest>=9", "pytest-cov>=7", "coverage>=7", "ruff>=0.17"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scamshield*", "streamlit_app*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["artifacts", "data", "migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+ignore = [
+    "B008", # FastAPI Query/Depends calls in argument defaults
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+    "ignore::starlette.exceptions.StarletteDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["scamshield"]
+branch = false
+omit = [
+    "scamshield/bootstrap.py",
+    "scamshield/cli.py",
+    "scamshield/detection/datasets.py",
+    "scamshield/detection/trainer.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]

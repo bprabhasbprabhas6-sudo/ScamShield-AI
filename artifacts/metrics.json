@@ -1,0 +1,270 @@
+{
+  "url_model": {
+    "feature_names": [
+      "url_length",
+      "host_length",
+      "path_length",
+      "query_length",
+      "num_dots_host",
+      "num_hyphens_host",
+      "num_underscores_host",
+      "num_digits_host",
+      "subdomain_count",
+      "tld_length",
+      "path_depth",
+      "num_query_params",
+      "num_special_chars",
+      "num_digits_url",
+      "digit_ratio_host",
+      "hyphen_ratio_host",
+      "host_entropy",
+      "longest_label_length",
+      "label_count",
+      "num_slashes",
+      "num_equals",
+      "num_at",
+      "num_percent",
+      "num_ampersand",
+      "has_ip_address",
+      "has_port",
+      "uses_https",
+      "has_userinfo",
+      "has_punycode",
+      "has_double_slash_path",
+      "is_shortener",
+      "is_free_hosting",
+      "suspicious_tld",
+      "common_tld",
+      "suspicious_keyword_count",
+      "has_login_keyword",
+      "has_payment_keyword",
+      "has_verify_keyword",
+      "brand_impersonation",
+      "brand_hit_count",
+      "has_hex_encoding",
+      "dangerous_extension",
+      "query_contains_url",
+      "excess_subdomains",
+      "many_hyphens",
+      "long_url",
+      "long_host",
+      "suspicious_tld_or_free_host",
+      "nonstandard_port"
+    ],
+    "threshold": 0.4,
+    "version": "url-random_forest-2026-11-30",
+    "model_name": "random_forest",
+    "metrics": {
+      "accuracy": 0.9812,
+      "precision": 0.983,
+      "recall": 0.9794,
+      "f1": 0.9812,
+      "f2": 0.9801,
+      "roc_auc": 0.9798,
+      "false_positive_rate": 0.017,
+      "false_negative_rate": 0.0206,
+      "true_negatives": 810,
+      "false_positives": 14,
+      "false_negatives": 17,
+      "true_positives": 809,
+      "threshold": 0.4,
+      "test_samples": 1650
+    },
+    "candidates": [
+      {
+        "accuracy": 0.9758,
+        "precision": 0.9816,
+        "recall": 0.9697,
+        "f1": 0.9756,
+        "f2": 0.9721,
+        "roc_auc": 0.9779,
+        "false_positive_rate": 0.0182,
+        "false_negative_rate": 0.0303,
+        "true_negatives": 809,
+        "false_positives": 15,
+        "false_negatives": 25,
+        "true_positives": 801,
+        "threshold": 0.38,
+        "test_samples": 1650,
+        "model": "logistic_regression"
+      },
+      {
+        "accuracy": 0.9812,
+        "precision": 0.983,
+        "recall": 0.9794,
+        "f1": 0.9812,
+        "f2": 0.9801,
+        "roc_auc": 0.9798,
+        "false_positive_rate": 0.017,
+        "false_negative_rate": 0.0206,
+        "true_negatives": 810,
+        "false_positives": 14,
+        "false_negatives": 17,
+        "true_positives": 809,
+        "threshold": 0.4,
+        "test_samples": 1650,
+        "model": "random_forest"
+      },
+      {
+        "accuracy": 0.9739,
+        "precision": 0.97,
+        "recall": 0.9782,
+        "f1": 0.9741,
+        "f2": 0.9766,
+        "roc_auc": 0.9798,
+        "false_positive_rate": 0.0303,
+        "false_negative_rate": 0.0218,
+        "true_negatives": 799,
+        "false_positives": 25,
+        "false_negatives": 18,
+        "true_positives": 808,
+        "threshold": 0.24,
+        "test_samples": 1650,
+        "model": "hist_gradient_boosting"
+      },
+      {
+        "accuracy": 0.9776,
+        "precision": 0.9759,
+        "recall": 0.9794,
+        "f1": 0.9776,
+        "f2": 0.9787,
+        "roc_auc": 0.9791,
+        "false_positive_rate": 0.0243,
+        "false_negative_rate": 0.0206,
+        "true_negatives": 804,
+        "false_positives": 20,
+        "false_negatives": 17,
+        "true_positives": 809,
+        "threshold": 0.46,
+        "test_samples": 1650,
+        "model": "xgboost"
+      }
+    ],
+    "global_importance": [
+      {
+        "feature": "common_tld",
+        "importance": 0.15596
+      },
+      {
+        "feature": "suspicious_keyword_count",
+        "importance": 0.12073
+      },
+      {
+        "feature": "digit_ratio_host",
+        "importance": 0.07472
+      },
+      {
+        "feature": "suspicious_tld_or_free_host",
+        "importance": 0.07345
+      },
+      {
+        "feature": "num_digits_host",
+        "importance": 0.0618
+      },
+      {
+        "feature": "hyphen_ratio_host",
+        "importance": 0.05851
+      },
+      {
+        "feature": "num_hyphens_host",
+        "importance": 0.05162
+      },
+      {
+        "feature": "suspicious_tld",
+        "importance": 0.0496
+      },
+      {
+        "feature": "longest_label_length",
+        "importance": 0.04621
+      },
+      {
+        "feature": "host_entropy",
+        "importance": 0.03897
+      },
+      {
+        "feature": "is_shortener",
+        "importance": 0.0347
+      },
+      {
+        "feature": "host_length",
+        "importance": 0.03446
+      },
+      {
+        "feature": "has_verify_keyword",
+        "importance": 0.01907
+      },
+      {
+        "feature": "num_digits_url",
+        "importance": 0.01899
+      },
+      {
+        "feature": "tld_length",
+        "importance": 0.01776
+      }
+    ],
+    "trained_on": 6600,
+    "dataset": "urls.csv",
+    "note": "Synthetic demonstration dataset. Replace with independently labelled production data."
+  },
+  "text_model": {
+    "threshold": 0.1,
+    "version": "text-tfidf_logreg-2026-11-30",
+    "model_name": "tfidf_logreg",
+    "metrics": {
+      "accuracy": 0.9848,
+      "precision": 0.9855,
+      "recall": 0.9839,
+      "f1": 0.9847,
+      "f2": 0.9843,
+      "roc_auc": 0.9846,
+      "false_positive_rate": 0.0144,
+      "false_negative_rate": 0.0161,
+      "true_negatives": 618,
+      "false_positives": 9,
+      "false_negatives": 10,
+      "true_positives": 613,
+      "threshold": 0.1,
+      "test_samples": 1250
+    },
+    "candidates": [
+      {
+        "accuracy": 0.9848,
+        "precision": 0.9855,
+        "recall": 0.9839,
+        "f1": 0.9847,
+        "f2": 0.9843,
+        "roc_auc": 0.9846,
+        "false_positive_rate": 0.0144,
+        "false_negative_rate": 0.0161,
+        "true_negatives": 618,
+        "false_positives": 9,
+        "false_negatives": 10,
+        "true_positives": 613,
+        "threshold": 0.1,
+        "test_samples": 1250,
+        "model": "tfidf_logreg"
+      },
+      {
+        "accuracy": 0.9848,
+        "precision": 0.9855,
+        "recall": 0.9839,
+        "f1": 0.9847,
+        "f2": 0.9843,
+        "roc_auc": 0.9838,
+        "false_positive_rate": 0.0144,
+        "false_negative_rate": 0.0161,
+        "true_negatives": 618,
+        "false_positives": 9,
+        "false_negatives": 10,
+        "true_positives": 613,
+        "threshold": 0.1,
+        "test_samples": 1250,
+        "model": "tfidf_complement_nb"
+      }
+    ],
+    "trained_on": 5000,
+    "dataset": "messages.csv",
+    "note": "Synthetic demonstration dataset. Replace with independently labelled production data."
+  },
+  "generated_at": "2026-11-30"
+}

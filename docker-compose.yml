@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scamshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scamshield}
+      POSTGRES_DB: ${POSTGRES_DB:-scamshield}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scamshield} -d ${POSTGRES_DB:-scamshield}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    build: .
+    command: ["python", "-m", "scamshield.cli", "db", "upgrade"]
+    environment: &app_env
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-scamshield}:${POSTGRES_PASSWORD:-scamshield}@db:5432/${POSTGRES_DB:-scamshield}
+      SCAMSHIELD_ENV: production
+      SCAMSHIELD_SECRET_KEY: ${SCAMSHIELD_SECRET_KEY:-change-me-before-deploying}
+      SCAMSHIELD_CORS_ORIGINS: ${SCAMSHIELD_CORS_ORIGINS:-http://localhost:8501,http://127.0.0.1:8501}
+      SCAMSHIELD_ALLOW_LIVE_FETCH: "false"
+      SCAMSHIELD_EXTERNAL_INTEL: "false"
+      SCAMSHIELD_ADMIN_PASSWORD: ${SCAMSHIELD_ADMIN_PASSWORD:-Admin@12345}
+      SCAMSHIELD_DEMO_PASSWORD: ${SCAMSHIELD_DEMO_PASSWORD:-Demo@12345}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    restart: unless-stopped
+    command: ["uvicorn", "scamshield.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: *app_env
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  ui:
+    build: .
+    restart: unless-stopped
+    command:
+      [
+        "streamlit",
+        "run",
+        "streamlit_app/app.py",
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
+        "--browser.gatherUsageStats=false",
+      ]
+    environment: *app_env
+    ports:
+      - "${UI_PORT:-8501}:8501"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  pgdata:
